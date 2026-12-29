@@ -2,458 +2,537 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://mehradcodes-bot.haj0-0mehrad.workers.dev https://static.cloudflareinsights.com https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"/>
   <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>مهراد | طراحی سایت و پایتون — mehradcodes.ir</title>
-  <meta name="description" content="مهراد فرهادی افشار · برنامه‌نویس پایتون و طراح سایت. نمونه‌کارها و دوره‌های آموزشی پایتون، طراحی سایت، هوش مصنوعی، n8n و امنیت."/>
-  <meta name="theme-color" content="#070711"/>
+  <title>رزومه مهراد فرهادی افشار | برنامه‌نویس پایتون و طراح سایت — mehradcodes.ir</title>
+  <meta name="description" content="رزومه مهراد فرهادی افشار — برنامه‌نویس پایتون و طراح سایت از سیرجان. مهارت‌ها، تجربه، نمونه‌کارها، دوره‌های آموزشی و راه‌های تماس."/>
+  <meta name="theme-color" content="#08090c"/>
   <meta property="og:title" content="مهراد | طراحی سایت و پایتون"/>
   <meta property="og:description" content="از ایده تا اجرا، محصول دیجیتال می‌سازم. نمونه‌کارها و دوره‌های آموزشی."/>
   <meta property="og:type" content="website"/>
-  <meta property="og:image" content="https://github.com/mehradcodes.png"/>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"/>
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="preload" href="assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" href="assets/fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin/>
-  <link rel="preload" as="image" href="assets/avatar.jpg"/>
   <link rel="preload" as="image" href="assets/snake-hero.webp"/>
-  <link rel="stylesheet" href="style.css?v=4"/>
-  <link rel="ard" href="/.well-known/ard.json"/>
+  <link rel="stylesheet" href="style.css?v=5"/>
 </head>
-<body>
+<body data-accent="indigo">
+  <div class="preloader" id="preloader" aria-hidden="true"><div class="pre-inner"><span class="pre-name" dir="ltr">mehrad<span>codes</span></span><span class="pre-bar"><i></i></span><span class="pre-sub">در حال بارگذاری…</span></div></div>
+  <div class="cursor-label" aria-hidden="true">مشاهده ←</div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">پرش به محتوای اصلی</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <img class="brand-avatar" src="assets/avatar.jpg" alt="مهراد فرهادی افشار" width="40" height="40"/>
-        <span class="brand-name" dir="ltr">mehradcodes</span>
+      <a class="brand" href="#top" aria-label="mehradcodes — بازگشت به بالا">
+        <img src="assets/avatar.jpg" alt="" width="38" height="38"/>
+        <span dir="ltr" translate="no">mehradcodes</span>
       </a>
-      <nav class="nav" aria-label="ناوبری اصلی">
-        <a href="#about">درباره</a>
+      <nav class="nav" aria-label="ناوبری رزومه">
+        <a href="#summary">خلاصه</a>
+        <a href="#skills">مهارت‌ها</a>
+        <a href="#experience">تجربه</a>
         <a href="#portfolio">نمونه‌کارها</a>
         <a href="#courses">دوره‌ها</a>
-        <a href="#process">روند کار</a>
-        <a href="#archive">آرشیو</a>
         <a href="#contact">تماس</a>
       </nav>
+      <div class="accent-switch" role="group" aria-label="رنگ سایت">
+        <button type="button" data-accent-btn="indigo" aria-label="ایندیگو" aria-pressed="true"></button>
+        <button type="button" data-accent-btn="green" aria-label="سبز" aria-pressed="false"></button>
+        <button type="button" data-accent-btn="orange" aria-label="نارنجی" aria-pressed="false"></button>
+      </div>
+      <button class="btn btn-ghost btn-nav btn-dl" type="button" data-print>⬇ دانلود رزومه</button>
+      <a class="btn btn-primary btn-nav" href="#contact">سفارش پروژه</a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <canvas id="stars" aria-hidden="true"></canvas>
-      <div class="orb" aria-hidden="true"></div>
-      <img class="hero-snake" src="assets/snake-hero.webp" alt="" width="320" height="640" decoding="async"/>
-      <div class="wrap hero-inner">
-        <p class="status-badge"><span class="dot"></span> سیرجان، ایران — آماده‌ی سفارش پروژه</p>
-        <h1 class="giant">از ایده تا اجرا،<br/><span class="grad">محصول دیجیتال</span> می‌سازم.</h1>
-        <div class="hero-who">
-          <img class="hero-avatar" src="assets/avatar.jpg" alt="مهراد فرهادی افشار" width="120" height="120" fetchpriority="high" decoding="async"/>
-          <div class="hero-who-text">
-            <p class="hero-name">مهراد فرهادی افشار</p>
-            <p class="role">برنامه‌نویس پایتون <span class="sep">|</span> طراح سایت</p>
+  <nav class="side-nav" aria-label="بخش‌های رزومه">
+    <a href="#top" data-sec="top"><i></i><span>شروع</span></a>
+    <a href="#summary" data-sec="summary"><i></i><span>خلاصه</span></a>
+    <a href="#skills" data-sec="skills"><i></i><span>مهارت‌ها</span></a>
+    <a href="#experience" data-sec="experience"><i></i><span>تجربه</span></a>
+    <a href="#portfolio" data-sec="portfolio"><i></i><span>نمونه‌کارها</span></a>
+    <a href="#services" data-sec="services"><i></i><span>خدمات</span></a>
+    <a href="#courses" data-sec="courses"><i></i><span>دوره‌ها</span></a>
+    <a href="#contact" data-sec="contact"><i></i><span>تماس</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- 1 Hero -->
+    <section class="hero" id="top">
+      <canvas id="hero3d" aria-hidden="true"></canvas>
+      <div class="hero-bgtext" dir="ltr" aria-hidden="true">MEHRADCODES</div>
+      <div class="code-chips" aria-hidden="true">
+        <span class="chip chip-1" dir="ltr">Python</span><span class="chip chip-2" dir="ltr">&lt;/&gt; HTML</span>
+        <span class="chip chip-3" dir="ltr">CSS ✦</span><span class="chip chip-4" dir="ltr">n8n ⚡</span>
+        <span class="chip chip-5" dir="ltr">AI ✦</span>
+      </div>
+      <div class="hero-orbs" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="status"><span class="dot" aria-hidden="true"></span> سیرجان، ایران — آماده‌ی سفارش پروژه و همکاری</p>
+          <p class="hero-role" dir="ltr" translate="no">PYTHON DEVELOPER ✦ WEB DESIGNER</p>
+          <h1><span class="line"><span>از ایده تا اجرا،</span></span><span class="line"><span class="grad-text">محصول دیجیتال</span></span><span class="line"><span>می‌سازم.</span></span></h1>
+          <p class="hero-lead">مهراد فرهادی افشار — برنامه‌نویس پایتون و طراح سایت. سایت و فروشگاه آنلاین طراحی می‌کنم، با پایتون ابزار می‌سازم و کارها را خودکار می‌کنم.</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" type="button" data-print>⬇ دانلود رزومه</button>
+            <a class="btn btn-ghost" href="#contact">سفارش پروژه</a>
+            <a class="btn btn-ghost" href="#portfolio">دیدن نمونه‌کارها</a>
+          </div>
+          <ul class="hero-links" aria-label="شبکه‌های اجتماعی">
+            <li><a href="https://www.instagram.com/mehrad.codes" target="_blank" rel="noopener">اینستاگرام</a></li>
+            <li><a href="https://t.me/mehradcodes" target="_blank" rel="noopener">تلگرام</a></li>
+            <li><a href="https://github.com/mehradcodes" target="_blank" rel="noopener">گیت‌هاب</a></li>
+            <li><a href="https://www.youtube.com/@mehradcodes" target="_blank" rel="noopener">یوتیوب</a></li>
+          </ul>
+        </div>
+        <div class="hero-stage">
+          <img class="hero-snake" src="assets/snake-hero.webp" alt="مار سبز سه‌بعدی، شخصیت آموزشی مهراد" width="320" height="640" fetchpriority="high" decoding="async"/>
+          <figure class="specimen" dir="ltr">
+            <figcaption><span class="spec-dot" aria-hidden="true"></span>mehrad.py</figcaption>
+            <pre><code><span class="tok-k">def</span> <span class="tok-f">build</span>(idea):
+    site = design(idea)
+    <span class="tok-k">return</span> ship(site)</code></pre>
+          </figure>
+        </div>
+      </div>
+    <a class="scroll-cue" href="#summary" aria-label="اسکرول به پایین"><span></span></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>پایتون ✦ طراحی سایت ✦ فروشگاه آنلاین ✦ خودکارسازی ✦ هوش مصنوعی ✦ n8n ✦ ربات تلگرام ✦ سه‌بعدی ✦&nbsp;</span><span>پایتون ✦ طراحی سایت ✦ فروشگاه آنلاین ✦ خودکارسازی ✦ هوش مصنوعی ✦ n8n ✦ ربات تلگرام ✦ سه‌بعدی ✦&nbsp;</span></div></div>
+    <!-- 2 Professional summary + stats -->
+    <section id="summary" class="section summary-sec">
+      <div class="wrap summary-grid">
+        <div>
+          <h2 class="kinetic"><span class="sec-num" dir="ltr">01</span>خلاصه حرفه‌ای</h2>
+          <p class="summary-lead">برنامه‌نویس پایتون و طراح سایتم؛ از ۱۴۰۳ سایت و فروشگاه آنلاین می‌سازم، با پایتون ابزار و ربات تلگرام توسعه می‌دم و کارها رو با هوش مصنوعی و <span dir="ltr">n8n</span> خودکار می‌کنم.</p>
+          <p class="about-text">برند آموزشی <span dir="ltr" translate="no">mehradcodes</span> رو اداره می‌کنم: آموزش روزانه پایتون و طراحی سایت در اینستاگرام و تلگرام، ویدیوهای یوتیوب و ۹ دوره آموزشی که از طریق ربات فروش تلگرام عرضه می‌شن. مسئول فنی فروشگاه آنلاین کاما شاپم و پروژه‌هام از فروشگاه واقعی تا کاتالوگ سه‌بعدی و وب‌اپلیکیشن رو شامل می‌شن.</p>
+          <ul class="fact-chips" aria-label="مشخصات سریع">
+            <li>📍 سیرجان، ایران</li><li>💻 از ۱۴۰۳</li><li>🎓 دیپلم + گواهینامه فنی‌حرفه‌ای</li><li dir="ltr" translate="no">mehradcodes.ir</li>
+          </ul>
+        </div>
+        <div class="stats-card">
+          <div class="stats-grid">
+            <div class="stat"><span class="stat-num" data-target="92754">۹۲٬۷۵۴</span><span class="stat-label">بازدید کل پیج</span></div>
+            <div class="stat"><span class="stat-num" data-target="1192">۱٬۱۹۲</span><span class="stat-label">فالوور اینستاگرام</span></div>
+            <div class="stat"><span class="stat-num" id="stat-portfolio" data-target="7">۷</span><span class="stat-label">نمونه‌کار</span></div>
+            <div class="stat"><span class="stat-num" id="stat-courses" data-target="9">۹</span><span class="stat-label">دوره‌ی آموزشی</span></div>
+          </div>
+          <p class="stats-note">آمار اینستاگرام تا ۵ دی ۱۴۰۵</p>
+          <div class="brand-row" aria-label="کانال‌های برند">
+            <a href="https://www.instagram.com/mehrad.codes" target="_blank" rel="noopener">اینستاگرام <span dir="ltr">@mehrad.codes</span></a>
+            <a href="https://t.me/mehradcodes" target="_blank" rel="noopener">تلگرام <span dir="ltr">@mehradcodes</span></a>
+            <a href="https://www.youtube.com/@mehradcodes" target="_blank" rel="noopener">یوتیوب <span dir="ltr">@mehradcodes</span></a>
+            <a href="https://github.com/mehradcodes" target="_blank" rel="noopener">گیت‌هاب <span dir="ltr">mehradcodes</span></a>
           </div>
         </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#courses">دیدن دوره‌ها</a>
-          <a class="btn btn-telegram" href="#courses">🛒 فروشگاه دوره‌ها</a>
-          <a class="btn btn-ghost" href="https://t.me/mehradcodes_bot" target="_blank" rel="noopener">سفارش پروژه</a>
-        </div>
-        <ul class="hero-links" aria-label="شبکه‌های اجتماعی">
-          <li><a href="https://www.instagram.com/mehrad.codes" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>اینستاگرام</a></li>
-          <li><a href="https://t.me/mehradcodes" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>تلگرام</a></li>
-          <li><a href="https://github.com/mehradcodes" target="_blank" rel="noopener" aria-label="پروفایل گیت‌هاب مهراد"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>گیت‌هاب</a></li>
-          <li><a href="https://www.youtube.com/@mehradcodes" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>یوتیوب</a></li>
-        </ul>
       </div>
     </section>
 
-    <!-- Marquee divider -->
-    <div class="marquee" aria-hidden="true" dir="ltr">
-      <div class="marquee-track">
-        <span>mehradcodes ✦ python ✦ web design ✦&nbsp;</span>
-        <span>mehradcodes ✦ python ✦ web design ✦&nbsp;</span>
-      </div>
-    </div>
+    <div class="marquee marquee-rev" aria-hidden="true"><div class="marquee-track"><span>MEHRADCODES ✦ PYTHON ✦ WEB ✦ AI ✦ AUTOMATION ✦&nbsp;</span><span>MEHRADCODES ✦ PYTHON ✦ WEB ✦ AI ✦ AUTOMATION ✦&nbsp;</span></div></div>
 
-    <!-- About / resume -->
-    <section id="about" class="section">
+    <!-- 3 Skills -->
+    <section id="skills" class="section skills-sec">
       <div class="wrap">
-        <h2>درباره من</h2>
-        <p class="about-text">دو ساله که طراحی سایت و برنامه‌نویسی می‌کنم (از ۱۴۰۳). دیپلم دارم و چند گواهی از سازمان فنی و حرفه‌ای. با پایتون ابزار و اسکریپت می‌سازم، سایت و فروشگاه آنلاین طراحی می‌کنم و کارها را خودکار می‌کنم. نمونه‌کارها و دوره‌هایم همین‌جا هست.</p>
-        <ul class="skills">
-          <li>
-            <strong>پایتون</strong>
-            <span>ساخت ابزار، اسکریپت و خودکارسازی</span>
-            <code class="skill-code" dir="ltr">print("سلام دنیا")</code>
-          </li>
-          <li>
-            <strong>طراحی سایت</strong>
-            <span>فروشگاه آنلاین و سایت شخصی</span>
-            <div class="skill-browser" dir="ltr"><i></i><i></i><i></i><em>mehradcodes.ir</em></div>
-          </li>
-          <li>
-            <strong>خودکارسازی</strong>
-            <span dir="ltr">n8n</span><span> و ابزارهای هوش مصنوعی</span>
-          </li>
-        </ul>
+        <div class="section-head">
+          <h2 class="kinetic"><span class="sec-num" dir="ltr">02</span>مهارت‌ها</h2>
+          <p>چهار حوزه‌ای که هر روز باهاشون کار می‌کنم و آموزش می‌دم.</p>
+        </div>
+        <div class="skill-groups">
+          <article class="skill-group">
+            <header><span class="sg-icon" aria-hidden="true">🐍</span><h3>برنامه‌نویسی</h3></header>
+            <div class="bar w92"><span class="bar-label">پایتون</span><span class="bar-track"><i></i></span><span class="bar-level">تخصص اصلی</span></div>
+            <div class="bar w80"><span class="bar-label">ربات و مینی‌اپ تلگرام</span><span class="bar-track"><i></i></span><span class="bar-level">پیشرفته</span></div>
+            <div class="bar w72"><span class="bar-label">اسکریپت و خودکارسازی</span><span class="bar-track"><i></i></span><span class="bar-level">پیشرفته</span></div>
+            <ul class="tech-chips"><li dir="ltr">Python</li><li dir="ltr">Telegram Bot API</li><li dir="ltr">pip</li><li dir="ltr">GitHub</li></ul>
+          </article>
+          <article class="skill-group">
+            <header><span class="sg-icon" aria-hidden="true">🌐</span><h3>طراحی وب</h3></header>
+            <div class="bar w90"><span class="bar-label">طراحی سایت و فروشگاه</span><span class="bar-track"><i></i></span><span class="bar-level">تخصص اصلی</span></div>
+            <div class="bar w85"><span class="bar-label" dir="ltr">HTML / CSS / JS</span><span class="bar-track"><i></i></span><span class="bar-level">پیشرفته</span></div>
+            <div class="bar w70"><span class="bar-label">رابط سه‌بعدی تعاملی</span><span class="bar-track"><i></i></span><span class="bar-level">خوب</span></div>
+            <ul class="tech-chips"><li dir="ltr">HTML</li><li dir="ltr">CSS</li><li dir="ltr">JavaScript</li><li dir="ltr">Three.js</li><li dir="ltr">Cloudflare</li></ul>
+          </article>
+          <article class="skill-group">
+            <header><span class="sg-icon" aria-hidden="true">🤖</span><h3>هوش مصنوعی و اتوماسیون</h3></header>
+            <div class="bar w86"><span class="bar-label">ابزارهای هوش مصنوعی</span><span class="bar-track"><i></i></span><span class="bar-level">پیشرفته</span></div>
+            <div class="bar w78"><span class="bar-label">گردش‌کار <span dir="ltr">n8n</span></span><span class="bar-track"><i></i></span><span class="bar-level">پیشرفته</span></div>
+            <div class="bar w68"><span class="bar-label">ماشین لرنینگ</span><span class="bar-track"><i></i></span><span class="bar-level">در حال آموزش</span></div>
+            <ul class="tech-chips"><li dir="ltr">n8n</li><li dir="ltr">AI Tools</li><li dir="ltr">Automation</li><li dir="ltr">ML</li></ul>
+          </article>
+          <article class="skill-group">
+            <header><span class="sg-icon" aria-hidden="true">🛠</span><h3>ابزارها و تولید محتوا</h3></header>
+            <div class="bar w88"><span class="bar-label">آموزش و تولید محتوای ویدیویی</span><span class="bar-track"><i></i></span><span class="bar-level">پیشرفته</span></div>
+            <div class="bar w76"><span class="bar-label">مدیریت پیج و کانال</span><span class="bar-track"><i></i></span><span class="bar-level">پیشرفته</span></div>
+            <div class="bar w70"><span class="bar-label">امنیت وب</span><span class="bar-track"><i></i></span><span class="bar-level">خوب</span></div>
+            <ul class="tech-chips"><li dir="ltr">Canva</li><li dir="ltr">ffmpeg</li><li dir="ltr">YouTube</li><li dir="ltr">Instagram</li></ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Stats -->
-    <section class="stats" aria-label="آمار">
-      <div class="wrap stats-grid">
-        <div class="stat">
-          <span class="stat-num" data-target="42257">۰</span>
-          <span class="stat-label">بازدید کل پیج</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" data-target="717">۰</span>
-          <span class="stat-label">فالوور اینستاگرام</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" id="stat-portfolio" data-target="7">۰</span>
-          <span class="stat-label">نمونه‌کار</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" id="stat-courses" data-target="9">۰</span>
-          <span class="stat-label">دوره‌ی آموزشی</span>
-        </div>
-      </div>
-      <p class="stats-note">آمار اینستاگرام تا ۴ آذر ۱۴۰۵</p>
-    </section>
-
-    <!-- Portfolio -->
-    <section id="portfolio" class="section section-alt">
+    <!-- 4 Experience timeline -->
+    <section id="experience" class="section exp-sec">
       <div class="wrap">
-        <h2>نمونه‌کارها</h2>
-        <p class="section-lead">پروژه‌هایی که واقعاً ساخته‌ام — سایت‌های زنده و دموی نمایشی.</p>
-        <div class="grid">
-          <article class="card">
+        <div class="section-head">
+          <h2 class="kinetic"><span class="sec-num" dir="ltr">03</span>تجربه کاری</h2>
+          <p>مسیرم از شروع برنامه‌نویسی تا برند آموزشی و پروژه‌های واقعی.</p>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-when">۱۴۰۳ — شروع</p>
+            <h3>شروع طراحی سایت و برنامه‌نویسی</h3>
+            <p>یادگیری پایتون و طراحی وب و ساخت اولین پروژه‌ها؛ از ابزارهای خط فرمان پایتون تا سایت‌های نمایشی سه‌بعدی.</p>
+            <ul class="tech-chips"><li dir="ltr">Python</li><li dir="ltr">HTML/CSS</li></ul>
+          </li>
+          <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-when">۱۴۰۴ — برند آموزشی</p>
+            <h3>ساخت برند <span dir="ltr" translate="no">mehradcodes</span></h3>
+            <p>آموزش روزانه پایتون و طراحی سایت در اینستاگرام و تلگرام با شخصیت مار سبز؛ پیج به بیش از ۹۲ هزار بازدید رسید.</p>
+            <ul class="tech-chips"><li dir="ltr">Instagram</li><li dir="ltr">Telegram</li><li>تولید محتوا</li></ul>
+          </li>
+          <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-when">۱۴۰۴ تا امروز — پروژه واقعی</p>
+            <h3>مسئول فنی کاما شاپ و پروژه‌های مشتری</h3>
+            <p>فروشگاه آنلاین کاما شاپ (۸۷ محصول، ۶ دسته) و پروژه‌هایی مثل استایل‌یاب تن‌آرا، دیکشنری سه‌زبانه <span dir="ltr">TriLex</span> و کاتالوگ سه‌بعدی پارنیان.</p>
+            <ul class="tech-chips"><li>فروشگاه آنلاین</li><li dir="ltr">kamashop.ir</li><li>سه‌بعدی</li></ul>
+          </li>
+          <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-when">۱۴۰۵ — محصول آموزشی</p>
+            <h3>ربات فروش دوره و فروشگاه تلگرام</h3>
+            <p>۹ دوره آموزشی پایتون، طراحی سایت با هوش مصنوعی، <span dir="ltr">n8n</span> و امنیت؛ فروش و تماشای ویدیو داخل ربات «مهرادیار» و مینی‌اپ فروشگاه.</p>
+            <ul class="tech-chips"><li dir="ltr">Telegram Mini App</li><li dir="ltr">Cloudflare</li><li>۹ دوره</li></ul>
+          </li>
+          <li class="tl-item tl-now"><span class="tl-dot" aria-hidden="true"></span>
+            <p class="tl-when">امروز — در حال رشد</p>
+            <h3>یوتیوب و آموزش ویدیویی</h3>
+            <p>کانال یوتیوب <span dir="ltr">@mehradcodes</span> با سری «پایتون مقدماتی — صفر تا صد»؛ قسمت‌های بلند و شورت‌های آموزشی.</p>
+            <ul class="tech-chips"><li dir="ltr">YouTube</li><li>آموزش ویدیویی</li></ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+        <!-- Playground terminal -->
+    <section class="section playground" aria-labelledby="play-title">
+      <div class="wrap play-grid">
+        <div>
+          <h2 class="kinetic" id="play-title"><span class="sec-num" dir="ltr">✦</span>بازی با کد</h2>
+          <p class="about-text">این ترمینال زنده‌ست؛ دکمه اجرا رو بزن ببین پایتون چجوری ایده رو به سایت تبدیل می‌کنه. رنگ سایت رو هم از بالای صفحه عوض کن — نور سه‌بعدی هم باهاش عوض می‌شه.</p>
+          <div class="cta-row"><button class="btn btn-primary" type="button" id="term-run">▶ اجرای کد</button></div>
+        </div>
+        <div class="terminal" dir="ltr">
+          <div class="term-head"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="term-title">mehrad@codes: ~/idea</span></div>
+          <pre class="term-body" id="term-body" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Portfolio -->
+    <section id="portfolio" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="kinetic"><span class="sec-num" dir="ltr">04</span>نمونه‌کارها</h2>
+          <p>پروژه‌هایی که واقعاً ساخته‌ام — سایت‌های زنده و دموی نمایشی.</p>
+        </div>
+        <article class="project project-wide">
+          <div>
+            <p class="project-kind">فروشگاه آنلاین · سایت زنده</p>
             <h3>کاما شاپ</h3>
             <p>فروشگاه اینترنتی هایپرمارکت؛ ۸۷ محصول در ۶ دسته — قهوه، چای، شکلات، آرایشی، کیف و ظروف آشپزخانه.</p>
-            <ul class="tags"><li>فروشگاه آنلاین</li><li>سایت زنده</li></ul>
             <a class="card-link" href="https://kamashop.ir" target="_blank" rel="noopener" aria-label="مشاهده‌ی سایت کاما شاپ">مشاهده سایت ←</a>
-          </article>
-          <article class="card">
+          </div>
+          <p class="project-domain" dir="ltr" translate="no">kamashop.ir</p>
+        </article>
+        <div class="project-rows">
+          <article class="project">
+            <p class="project-kind">استایل‌یاب · سایت زنده</p>
             <h3>تن‌آرا</h3>
             <p>«تن‌آرا» — پیدا کردن استایل؛ شش استایل کامل از سر تا پا، با جزئیات و قیمت هر آیتم.</p>
-            <ul class="tags"><li>استایل‌یاب</li><li>سایت زنده</li></ul>
             <a class="card-link" href="https://tanara-hgjnpdyj.manus.space" target="_blank" rel="noopener" aria-label="مشاهده‌ی استایل‌یاب تن‌آرا">مشاهده سایت ←</a>
           </article>
-          <article class="card">
-            <h3 dir="ltr">TriLex</h3>
+          <article class="project">
+            <p class="project-kind">وب‌اپلیکیشن · سایت زنده</p>
+            <h3 dir="ltr" translate="no">TriLex</h3>
             <p>دیکشنری سه‌زبانه‌ی آلمانی–انگلیسی–فارسی؛ ۱۲ درس سطح A1، جست‌وجوی زنده و صرف افعال.</p>
-            <ul class="tags"><li>وب‌اپلیکیشن</li><li>سایت زنده</li></ul>
             <a class="card-link" href="https://mehradcodes.github.io/TriLex/" target="_blank" rel="noopener" aria-label="مشاهده‌ی وب‌اپلیکیشن TriLex">مشاهده سایت ←</a>
           </article>
-          <article class="card">
+          <article class="project">
+            <p class="project-kind">سه‌بعدی · سایت زنده</p>
             <h3>پارنیان</h3>
             <p>اطلسیه‌ی سه‌بعدی مانتو — کاتالوگ سه‌بعدی برای دیدن مدل‌ها.</p>
-            <ul class="tags"><li>سه‌بعدی</li><li>سایت زنده</li></ul>
             <a class="card-link" href="https://mehradcodes.github.io/Parniyan/" target="_blank" rel="noopener" aria-label="مشاهده‌ی کاتالوگ پارنیان">مشاهده سایت ←</a>
           </article>
-          <article class="card">
-            <h3 dir="ltr">ATM System</h3>
+          <article class="project">
+            <p class="project-kind">پایتون · متن‌باز</p>
+            <h3 dir="ltr" translate="no">ATM System</h3>
             <p>ابزار پایتون برای مدیریت خودپرداز؛ نصب با pip و استفاده از خط فرمان.</p>
-            <ul class="tags"><li>پایتون</li><li>متن‌باز</li></ul>
             <a class="card-link" href="https://github.com/mehradcodes/atm-system" target="_blank" rel="noopener">مشاهده در گیت‌هاب ←</a>
           </article>
-          <article class="card">
+          <article class="project">
+            <p class="project-kind">رزرو بلیط · دموی نمایشی</p>
             <h3>سیمرغ ایرلاین</h3>
-            <span class="badge badge-demo">دموی نمایشی</span>
             <p>دموی رزرو بلیط هواپیما. سایت به‌صورت محلی ساخته شده و آنلاین نیست؛ ویدیوی معرفی را در اینستاگرام ببینید.</p>
-            <ul class="tags"><li>رزرو بلیط</li><li>دمو</li></ul>
             <a class="card-link" href="https://www.instagram.com/reel/DfpTLfSjqpX/" target="_blank" rel="noopener" aria-label="دیدن ویدیوی معرفی سیمرغ ایرلاین">دیدن ویدیوی معرفی ←</a>
           </article>
-          <article class="card">
+          <article class="project">
+            <p class="project-kind">سه‌بعدی · دموی نمایشی</p>
             <h3>سینما مهر</h3>
-            <span class="badge badge-demo">دموی نمایشی</span>
             <p>سالن سینمای سه‌بعدی با انتخاب صندلی. دموی نمایشی؛ ویدیوی معرفی را در اینستاگرام ببینید.</p>
-            <ul class="tags"><li>سه‌بعدی</li><li>دمو</li></ul>
             <a class="card-link" href="https://www.instagram.com/reel/Dfl4Qelib5u/" target="_blank" rel="noopener" aria-label="دیدن ویدیوی معرفی سینما مهر">دیدن ویدیوی معرفی ←</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Courses -->
+    <!-- 5 Services -->
+    <section id="services" class="section services-sec">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="kinetic"><span class="sec-num" dir="ltr">05</span>خدمات</h2>
+          <p>کاری که می‌تونی بهم بسپری — از ایده تا تحویل و پشتیبانی.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service"><span class="sv-icon" aria-hidden="true">🌐</span><h3>طراحی سایت</h3><p>سایت شخصی، شرکتی و نمونه‌کار؛ سریع، فارسی و راست‌چین، آماده دیده شدن در گوگل.</p><a class="card-link" href="#contact">سفارش ←</a></article>
+          <article class="service"><span class="sv-icon" aria-hidden="true">🛒</span><h3>فروشگاه آنلاین</h3><p>فروشگاه اینترنتی با دسته‌بندی محصول و درگاه پرداخت؛ مثل کاما شاپ.</p><a class="card-link" href="#contact">سفارش ←</a></article>
+          <article class="service"><span class="sv-icon" aria-hidden="true">🤖</span><h3>ربات و مینی‌اپ تلگرام</h3><p>ربات فروش، پشتیبانی و مینی‌اپ فروشگاه داخل تلگرام؛ مثل ربات «مهرادیار».</p><a class="card-link" href="#contact">سفارش ←</a></article>
+          <article class="service"><span class="sv-icon" aria-hidden="true">🐍</span><h3>آموزش پایتون و طراحی سایت</h3><p>دوره‌های ویدیویی از صفر تا پیشرفته، با تمرین و پروژه در هر جلسه.</p><a class="card-link" href="#courses">دیدن دوره‌ها ←</a></article>
+        </div>
+        <ol class="steps process-mini">
+          <li><strong>ایده و گفت‌وگو</strong><p>ایده‌ت رو تو تلگرام یا دایرکت می‌گی؛ بررسی می‌کنیم چی ساخته بشه.</p></li>
+          <li><strong>طراحی</strong><p>ساختار، ظاهر و بخش‌های کار مشخص می‌شه.</p></li>
+          <li><strong>ساخت و تحویل</strong><p>می‌سازم، تست می‌کنم و تحویل می‌دم.</p></li>
+          <li><strong>پشتیبانی</strong><p>بعد از تحویل هم اگه جایی مشکل داشت، درستش می‌کنم.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6 Shop (light section) -->
+    <section class="shop" aria-labelledby="shop-title">
+      <div class="wrap shop-grid">
+        <div>
+          <h2 class="kinetic" id="shop-title"><span class="sec-num" dir="ltr">06</span>فروشگاه دوره‌ها در تلگرام</h2>
+          <p>دوره رو انتخاب کن، کارت‌به‌کارت واریز کن، رسید رو بفرست — ویدیوها همونجا توی ربات «مهرادیار» برات باز می‌شه. سریع و امن، بدون معطلی.</p>
+          <div class="cta-row">
+            <a class="btn btn-dark" href="/shop/">ورود به فروشگاه</a>
+            <a class="btn btn-outline-dark" href="https://t.me/mehradcodes_bot" target="_blank" rel="noopener">باز کردن ربات</a>
+          </div>
+        </div>
+        <ol class="shop-steps">
+          <li><strong>انتخاب دوره</strong><span>از بین ۹ دوره، اونی که می‌خوای رو انتخاب کن.</span></li>
+          <li><strong>واریز و ارسال رسید</strong><span>کارت‌به‌کارت واریز کن و رسید رو توی ربات بفرست.</span></li>
+          <li><strong>تماشای ویدیو</strong><span>ویدیوها توی همون ربات برات باز می‌شه.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6 Courses -->
     <section id="courses" class="section">
       <div class="wrap">
-        <h2>دوره‌ها</h2>
-        <p class="section-lead">ثبت‌نام، پرداخت و تماشای ویدیوها — همه داخل ربات تلگرام «مهرادیار» انجام می‌شه؛ قیمت به‌روز هر دوره رو توی فروشگاه ببین.</p>
-
-        <div class="shop-banner">
-          <div class="hero-3d" aria-hidden="true">
-            <div class="hero-glow"></div>
-            <div class="m3d-tilt">
-              <div class="m3d-spin">
-                <div class="m3d-float">
-                  <div class="m3d">
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                    <span class="m-layer">M</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="shop-banner-text">
-            <h3>🛒 فروشگاه دوره‌ها در تلگرام</h3>
-            <p>دوره رو انتخاب کن، کارت‌به‌کارت واریز کن، رسید رو بفرست — ویدیوها همونجا توی ربات «مهرادیار» برات باز می‌شه. سریع و امن، بدون معطلی.</p>
-            <div class="shop-steps">
-              <span><b>۱</b>انتخاب دوره</span>
-              <span><b>۲</b>واریز و ارسال رسید</span>
-              <span><b>۳</b>تماشای ویدیو</span>
-            </div>
-            <div class="shop-banner-cta">
-              <a class="btn btn-telegram" href="/shop/">ورود به فروشگاه</a>
-              <a class="btn btn-ghost" href="https://t.me/mehradcodes_bot" target="_blank" rel="noopener">باز کردن ربات</a>
-            </div>
-          </div>
+        <div class="section-head">
+          <h2 class="kinetic"><span class="sec-num" dir="ltr">07</span>آموزش و دوره‌ها</h2>
+          <p>ثبت‌نام، پرداخت و تماشای ویدیوها — همه داخل ربات تلگرام «مهرادیار» انجام می‌شه؛ قیمت به‌روز هر دوره رو توی فروشگاه ببین.</p>
         </div>
 
         <h3 class="group-title">پایتون</h3>
         <div class="acc-list">
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">مقدماتی</span>
-              <span class="acc-title">پایتون مقدماتی</span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-py-beginner">
+              <span class="acc-title">پایتون مقدماتی</span><span class="level">مقدماتی</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-py-beginner" hidden>
               <p>پایتون از صفر تا صد؛ با تمرین و پروژه‌ی کوچک در هر جلسه.</p>
               <ul class="syllabus">
-              <li><code dir="ltr">print()</code></li>
-              <li>متغیرها</li>
-              <li><code dir="ltr">input()</code></li>
-              <li><code dir="ltr">if</code> و <code dir="ltr">else</code></li>
-              <li>حلقه‌ی <code dir="ltr">for</code></li>
-              <li>لیست‌ها</li>
-              <li>توابع</li>
-              <li><code dir="ltr">f-string</code></li>
+                <li><code dir="ltr">print()</code></li><li>متغیرها</li><li><code dir="ltr">input()</code></li>
+                <li><code dir="ltr">if</code> و <code dir="ltr">else</code></li><li>حلقه‌ی <code dir="ltr">for</code></li>
+                <li>لیست‌ها</li><li>توابع</li><li><code dir="ltr">f-string</code></li>
               </ul>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">پیشرفته</span>
-              <span class="acc-title">پایتون پیشرفته</span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-py-advanced">
+              <span class="acc-title">پایتون پیشرفته</span><span class="level">پیشرفته</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-py-advanced" hidden>
               <p>ادامه‌ی مسیر پایتون؛ مباحث پیشرفته‌تر و پروژه‌های واقعی.</p>
               <p class="soon">سرفصل‌ها به‌زودی</p>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">پیشرفته</span>
-              <span class="acc-title">ماشین لرنینگ</span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-ml">
+              <span class="acc-title">ماشین لرنینگ</span><span class="level">پیشرفته</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-ml" hidden>
               <p>آشنایی با یادگیری ماشین با پایتون؛ از مبانی تا ساخت اولین مدل.</p>
               <p class="soon">سرفصل‌ها به‌زودی</p>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
         </div>
 
         <h3 class="group-title">طراحی سایت با ابزارهای هوش مصنوعی</h3>
         <div class="acc-list">
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">مقدماتی</span>
-              <span class="acc-title">طراحی سایت با هوش مصنوعی — مقدماتی</span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-web-beginner">
+              <span class="acc-title">طراحی سایت با هوش مصنوعی — مقدماتی</span><span class="level">مقدماتی</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-web-beginner" hidden>
               <p>ساخت سایت با ابزارهای هوش مصنوعی؛ بدون نیاز به تجربه‌ی قبلی.</p>
               <p class="soon">سرفصل‌ها به‌زودی</p>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">پیشرفته</span>
-              <span class="acc-title">طراحی سایت با هوش مصنوعی — پیشرفته</span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-web-advanced">
+              <span class="acc-title">طراحی سایت با هوش مصنوعی — پیشرفته</span><span class="level">پیشرفته</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-web-advanced" hidden>
               <p>سایت‌های حرفه‌ای و فروشگاهی با هوش مصنوعی.</p>
               <p class="soon">سرفصل‌ها به‌زودی</p>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
         </div>
 
         <h3 class="group-title">کار با هوش مصنوعی</h3>
         <div class="acc-list">
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">مقدماتی</span>
-              <span class="acc-title">کار با هوش مصنوعی — مقدماتی</span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-ai-beginner">
+              <span class="acc-title">کار با هوش مصنوعی — مقدماتی</span><span class="level">مقدماتی</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-ai-beginner" hidden>
               <p>کاربرد روزمره و کاری هوش مصنوعی؛ پرامپت‌نویسی و ابزارها.</p>
               <p class="soon">سرفصل‌ها به‌زودی</p>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">پیشرفته</span>
-              <span class="acc-title">کار با هوش مصنوعی — پیشرفته</span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-ai-advanced">
+              <span class="acc-title">کار با هوش مصنوعی — پیشرفته</span><span class="level">پیشرفته</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-ai-advanced" hidden>
               <p>خودکارسازی کارها و ساخت گردش‌کار با هوش مصنوعی.</p>
               <p class="soon">سرفصل‌ها به‌زودی</p>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
         </div>
 
         <h3 class="group-title">دوره‌ی <span dir="ltr">n8n</span></h3>
         <div class="acc-list">
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">تخصصی</span>
-              <span class="acc-title">دوره‌ی <span dir="ltr">n8n</span></span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-n8n">
+              <span class="acc-title">دوره‌ی <span dir="ltr">n8n</span></span><span class="level">تخصصی</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-n8n" hidden>
               <p>خودکارسازی فرایندها و اتصال سرویس‌ها با <span dir="ltr">n8n</span>.</p>
               <p class="soon">سرفصل‌ها به‌زودی</p>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
         </div>
 
         <h3 class="group-title">امنیت</h3>
         <div class="acc-list">
-                    <article class="card course-card accordion">
-            <button class="acc-head" type="button" aria-expanded="false">
-              <span class="badge badge-level">تخصصی</span>
-              <span class="acc-title">دوره‌ی امنیت</span>
-              <span class="acc-chev" aria-hidden="true"></span>
+          <article class="course accordion">
+            <button class="acc-head" type="button" aria-expanded="false" aria-controls="c-security">
+              <span class="acc-title">دوره‌ی امنیت</span><span class="level">تخصصی</span><span class="acc-chev" aria-hidden="true"></span>
             </button>
-            <div class="acc-body"><div class="acc-inner">
+            <div class="acc-body" id="c-security" hidden>
               <p>مبانی امنیت وب و محافظت از سایت و داده‌ها.</p>
               <p class="soon">سرفصل‌ها به‌زودی</p>
-
-              <a class="btn btn-telegram btn-small" href="/shop/">ثبت‌نام در فروشگاه</a>
-            </div></div>
+              <a class="card-link" href="/shop/">ثبت‌نام در فروشگاه ←</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Process -->
-    <section id="process" class="section section-alt">
+    <!-- 8 Education -->
+    <section id="education" class="section edu-sec">
       <div class="wrap">
-        <h2>روند انجام پروژه</h2>
-        <p class="section-lead">از اولین پیام تا تحویل — همین چهار قدم.</p>
-        <ol class="steps">
-          <li>
-            <span class="step-num">۰۱</span>
-            <strong>ایده و گفت‌وگو</strong>
-            <p>ایده‌ت رو تو تلگرام یا دایرکت می‌گی؛ با هم بررسی می‌کنیم چی ساخته بشه.</p>
-          </li>
-          <li>
-            <span class="step-num">۰۲</span>
-            <strong>طراحی</strong>
-            <p>ساختار، ظاهر و بخش‌های کار مشخص می‌شه.</p>
-          </li>
-          <li>
-            <span class="step-num">۰۳</span>
-            <strong>ساخت و تحویل</strong>
-            <p>می‌سازم، تست می‌کنم و تحویل می‌دم.</p>
-          </li>
-          <li>
-            <span class="step-num">۰۴</span>
-            <strong>پشتیبانی</strong>
-            <p>بعد از تحویل هم اگه جایی مشکل داشت، درستش می‌کنم.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Archive -->
-    <section id="archive" class="section">
-      <div class="wrap">
-        <h2>آرشیو کامل</h2>
-        <p class="section-lead">همه‌ی نمونه‌کارها و دوره‌ها در یک نگاه.</p>
-        <div class="table-scroll">
-          <table class="archive-table">
-            <thead>
-              <tr><th>نام</th><th>نوع / سطح</th><th>وضعیت</th><th>لینک</th></tr>
-            </thead>
-            <tbody>
-              <tr class="group-row"><td colspan="4">نمونه‌کارها</td></tr>
-              <tr><td>کاما شاپ</td><td>فروشگاه آنلاین</td><td>سایت زنده</td><td><a href="https://kamashop.ir" target="_blank" rel="noopener" aria-label="مشاهده‌ی سایت کاما شاپ">مشاهده ←</a></td></tr>
-              <tr><td>تن‌آرا</td><td>استایل‌یاب</td><td>سایت زنده</td><td><a href="https://tanara-hgjnpdyj.manus.space" target="_blank" rel="noopener" aria-label="مشاهده‌ی استایل‌یاب تن‌آرا">مشاهده ←</a></td></tr>
-              <tr><td dir="ltr">TriLex</td><td>وب‌اپلیکیشن</td><td>سایت زنده</td><td><a href="https://mehradcodes.github.io/TriLex/" target="_blank" rel="noopener" aria-label="مشاهده‌ی وب‌اپلیکیشن TriLex">مشاهده ←</a></td></tr>
-              <tr><td>پارنیان</td><td>کاتالوگ سه‌بعدی</td><td>سایت زنده</td><td><a href="https://mehradcodes.github.io/Parniyan/" target="_blank" rel="noopener" aria-label="مشاهده‌ی کاتالوگ پارنیان">مشاهده ←</a></td></tr>
-              <tr><td dir="ltr">ATM System</td><td>ابزار پایتون</td><td>متن‌باز</td><td><a href="https://github.com/mehradcodes/atm-system" target="_blank" rel="noopener" aria-label="مخزن ATM System در گیت‌هاب">گیت‌هاب ←</a></td></tr>
-              <tr><td>سیمرغ ایرلاین</td><td>دموی رزرو بلیط</td><td>دمو</td><td><a href="https://www.instagram.com/reel/DfpTLfSjqpX/" target="_blank" rel="noopener" aria-label="ویدیوی دموی سیمرغ ایرلاین">ویدیو ←</a></td></tr>
-              <tr><td>سینما مهر</td><td>دموی سه‌بعدی</td><td>دمو</td><td><a href="https://www.instagram.com/reel/Dfl4Qelib5u/" target="_blank" rel="noopener" aria-label="ویدیوی دموی سینما مهر">ویدیو ←</a></td></tr>
-              <tr class="group-row"><td colspan="4">دوره‌ها</td></tr>
-              <tr><td>پایتون مقدماتی</td><td>مقدماتی</td><td>۸ جلسه با تمرین</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-              <tr><td>پایتون پیشرفته</td><td>پیشرفته</td><td>سرفصل‌ها به‌زودی</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-              <tr><td>ماشین لرنینگ</td><td>پیشرفته</td><td>سرفصل‌ها به‌زودی</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-              <tr><td>طراحی سایت با هوش مصنوعی — مقدماتی</td><td>مقدماتی</td><td>سرفصل‌ها به‌زودی</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-              <tr><td>طراحی سایت با هوش مصنوعی — پیشرفته</td><td>پیشرفته</td><td>سرفصل‌ها به‌زودی</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-              <tr><td>کار با هوش مصنوعی — مقدماتی</td><td>مقدماتی</td><td>سرفصل‌ها به‌زودی</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-              <tr><td>کار با هوش مصنوعی — پیشرفته</td><td>پیشرفته</td><td>سرفصل‌ها به‌زودی</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-              <tr><td>دوره‌ی <span dir="ltr">n8n</span></td><td>تخصصی</td><td>سرفصل‌ها به‌زودی</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-              <tr><td>دوره‌ی امنیت</td><td>تخصصی</td><td>سرفصل‌ها به‌زودی</td><td><a href="/shop/">ثبت‌نام ←</a></td></tr>
-            </tbody>
-          </table>
+        <div class="section-head">
+          <h2 class="kinetic"><span class="sec-num" dir="ltr">08</span>تحصیلات و مدارک</h2>
+        </div>
+        <div class="edu-grid">
+          <article class="edu-card"><span class="sv-icon" aria-hidden="true">🎓</span><h3>دیپلم</h3><p>مدرک تحصیلی دیپلم.</p></article>
+          <article class="edu-card"><span class="sv-icon" aria-hidden="true">🏅</span><h3>گواهینامه‌های فنی‌حرفه‌ای</h3><p>چند گواهی از سازمان فنی و حرفه‌ای در حوزه برنامه‌نویسی و طراحی وب.</p></article>
+          <article class="edu-card"><span class="sv-icon" aria-hidden="true">📚</span><h3>یادگیری مداوم</h3><p>آموزش دادن خودش بهترین یادگیریه؛ هر روز با ساخت پروژه و تولید محتوای آموزشی جلو می‌رم.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- Contact / footer -->
-    <footer id="contact" class="footer">
-      <div class="wrap">
-        <h2>تماس</h2>
-        <p>سفارش پروژه یا سوال درباره‌ی دوره‌ها: ربات تلگرام یا دایرکت اینستاگرام.</p>
-        <p><a class="btn btn-telegram" href="https://t.me/mehradcodes_bot" target="_blank" rel="noopener">مشاوره در تلگرام</a></p>
-        <ul class="social">
-          <li><a href="https://www.instagram.com/mehrad.codes" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>اینستاگرام</a></li>
-          <li><a href="https://t.me/mehradcodes" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>تلگرام</a></li>
-          <li><a href="https://t.me/mehradcodes_bot" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>ربات تلگرام</a></li>
-          <li><a href="https://github.com/mehradcodes" target="_blank" rel="noopener" aria-label="پروفایل گیت‌هاب مهراد"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>گیت‌هاب</a></li>
-          <li><a href="https://www.youtube.com/@mehradcodes" target="_blank" rel="noopener"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>یوتیوب</a></li>
-        </ul>
-        <p class="copy">© ۱۴۰۵ مهراد فرهادی افشار — <span dir="ltr">mehradcodes.ir</span></p>
+    <!-- 9 Contact -->
+    <section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2>ایده‌ای داری؟<br/>بیا بسازیمش.</h2>
+          <p>سفارش پروژه یا سوال درباره‌ی دوره‌ها: ربات تلگرام یا دایرکت اینستاگرام.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://t.me/mehradcodes_bot" target="_blank" rel="noopener">مشاوره در تلگرام</a>
+            <a class="btn btn-ghost" href="https://t.me/mehradcodes_support" target="_blank" rel="noopener">پشتیبانی</a>
+          </div>
+        </div>
+        <img class="contact-snake" src="assets/snake-banner.webp" alt="" width="220" height="440" loading="lazy" decoding="async"/>
       </div>
-    </footer>
-  <a class="tg-fab" href="https://t.me/mehradcodes_support" target="_blank" rel="noopener" aria-label="پشتیبانی تلگرام مهرادیار"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+    </section>
+    <!-- Print-only A4 resume -->
+    <section class="print-resume" aria-hidden="true">
+      <header>
+        <h1>مهراد فرهادی افشار</h1>
+        <p class="pr-role">برنامه‌نویس پایتون و طراح سایت</p>
+        <p class="pr-contact">سیرجان، ایران · mehradcodes.ir · اینستاگرام @mehrad.codes · تلگرام @mehradcodes · گیت‌هاب mehradcodes · یوتیوب @mehradcodes</p>
+      </header>
+      <h2>خلاصه حرفه‌ای</h2>
+      <p>از ۱۴۰۳ طراحی سایت و برنامه‌نویسی می‌کنم؛ سایت و فروشگاه آنلاین می‌سازم، با پایتون ابزار و ربات تلگرام توسعه می‌دهم و کارها را با هوش مصنوعی و n8n خودکار می‌کنم. برند آموزشی mehradcodes را اداره می‌کنم (بیش از ۹۲ هزار بازدید و ۱٬۱۹۲ فالوور اینستاگرام) و مسئول فنی فروشگاه آنلاین کاما شاپ هستم.</p>
+      <h2>مهارت‌ها</h2>
+      <ul>
+        <li><strong>برنامه‌نویسی:</strong> پایتون، ربات و مینی‌اپ تلگرام، اسکریپت و خودکارسازی، گیت‌هاب</li>
+        <li><strong>طراحی وب:</strong> طراحی سایت و فروشگاه آنلاین، HTML/CSS/JavaScript، رابط سه‌بعدی، Cloudflare</li>
+        <li><strong>هوش مصنوعی و اتوماسیون:</strong> ابزارهای هوش مصنوعی، گردش‌کار n8n، ماشین لرنینگ</li>
+        <li><strong>ابزارها:</strong> تولید محتوای ویدیویی، مدیریت پیج و کانال، امنیت وب</li>
+      </ul>
+      <h2>تجربه کاری</h2>
+      <ul>
+        <li><strong>۱۴۰۳ — شروع:</strong> شروع طراحی سایت و برنامه‌نویسی و ساخت اولین پروژه‌ها.</li>
+        <li><strong>۱۴۰۴ — برند آموزشی:</strong> ساخت برند mehradcodes و آموزش روزانه پایتون و طراحی سایت در اینستاگرام و تلگرام.</li>
+        <li><strong>۱۴۰۴ تا امروز — پروژه واقعی:</strong> مسئول فنی کاما شاپ (kamashop.ir) و پروژه‌های تن‌آرا، TriLex و پارنیان.</li>
+        <li><strong>۱۴۰۵ — محصول آموزشی:</strong> ربات فروش دوره و مینی‌اپ فروشگاه تلگرام با ۹ دوره آموزشی.</li>
+        <li><strong>امروز:</strong> کانال یوتیوب @mehradcodes با سری «پایتون مقدماتی — صفر تا صد».</li>
+      </ul>
+      <h2>نمونه‌کارها</h2>
+      <ul>
+        <li>کاما شاپ — فروشگاه آنلاین هایپرمارکت، ۸۷ محصول در ۶ دسته (kamashop.ir)</li>
+        <li>تن‌آرا — استایل‌یاب با شش استایل کامل</li>
+        <li>TriLex — دیکشنری سه‌زبانه آلمانی–انگلیسی–فارسی</li>
+        <li>پارنیان — کاتالوگ سه‌بعدی مانتو</li>
+        <li>ATM System — ابزار پایتون متن‌باز (گیت‌هاب)</li>
+        <li>سیمرغ ایرلاین و سینما مهر — دموهای تعاملی و سه‌بعدی</li>
+      </ul>
+      <h2>تحصیلات و مدارک</h2>
+      <ul><li>دیپلم</li><li>چند گواهینامه از سازمان فنی و حرفه‌ای</li></ul>
+    </section>
   </main>
 
-    <script src="assets/js/main.js" defer></script>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© ۱۴۰۵ مهراد فرهادی افشار — <span dir="ltr" translate="no">mehradcodes.ir</span></p>
+      <ul class="social" aria-label="شبکه‌های اجتماعی">
+        <li><a href="https://www.instagram.com/mehrad.codes" target="_blank" rel="noopener">اینستاگرام</a></li>
+        <li><a href="https://t.me/mehradcodes" target="_blank" rel="noopener">تلگرام</a></li>
+        <li><a href="https://t.me/mehradcodes_bot" target="_blank" rel="noopener">ربات تلگرام</a></li>
+        <li><a href="https://github.com/mehradcodes" target="_blank" rel="noopener">گیت‌هاب</a></li>
+        <li><a href="https://www.youtube.com/@mehradcodes" target="_blank" rel="noopener">یوتیوب</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="بازگشت به بالا">↑</button>
+  <script src="assets/js/vendor/three.min.js?v=1" defer></script>
+  <script src="assets/js/hero3d.js?v=1" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
