@@ -1,0 +1,57 @@
+
+@font-face{font-family:Vazirmatn;src:url(assets/fonts/vazirmatn-arabic.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;font-family:Vazirmatn,system-ui,sans-serif}
+:root{--bg:#05060f;--ink:#f4f6ff;--mut:#a7aed6;--ind:#6366f1;--vio:#a855f7;--lime:#c8f169;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);overflow-x:hidden}
+::selection{background:var(--lime);color:#111}
+.aurora{position:fixed;inset:-20%;z-index:-2;background:radial-gradient(40% 35% at 80% 10%,rgba(99,102,241,.5),transparent 70%),radial-gradient(35% 30% at 10% 30%,rgba(168,85,247,.38),transparent 70%),radial-gradient(30% 25% at 60% 90%,rgba(200,241,105,.14),transparent 70%);filter:blur(30px);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-4%,3%) scale(1.08)}}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{position:fixed;top:16px;right:16px;left:16px;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 16px;border:1px solid var(--line);border-radius:20px;background:rgba(10,12,28,.55);backdrop-filter:blur(18px)}
+header img{width:40px;height:40px;border-radius:12px}
+.brand{font-weight:800}nav{margin-inline-start:auto;display:flex;gap:20px}nav a{color:var(--mut);text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+.cta{background:var(--lime);color:#141a05!important;font-weight:800;padding:9px 18px;border-radius:12px}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:130px 20px 70px;position:relative}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.hero-in{position:relative;z-index:2;max-width:900px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--glass);padding:8px 16px;border-radius:999px;font-size:14px;backdrop-filter:blur(10px)}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 14px #4ade80;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.45)}}
+h1{font-size:clamp(44px,9vw,96px);font-weight:900;line-height:1.15;margin:24px 0 10px}
+h1 .grad{background:linear-gradient(90deg,var(--ind),var(--vio),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:clamp(17px,2.6vw,22px);line-height:1.9;max-width:680px;margin:auto}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{padding:16px 30px;border-radius:16px;font-weight:800;text-decoration:none;transition:.25s;border:1px solid var(--line);color:#fff;background:var(--glass);backdrop-filter:blur(12px)}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:linear-gradient(135deg,var(--ind),var(--vio));border:0;box-shadow:0 16px 44px rgba(124,58,237,.45)}
+.snake{width:min(300px,62vw);margin-top:38px;filter:drop-shadow(0 30px 50px rgba(74,222,128,.35));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(-2deg)}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:rgba(255,255,255,.03)}
+.track{display:flex;gap:44px;white-space:nowrap;font-weight:800;font-size:19px;animation:scroll 26s linear infinite;width:max-content}
+@keyframes scroll{to{transform:translateX(50%)}}
+section{max-width:1160px;margin:auto;padding:96px 22px 10px}
+.kicker{color:var(--lime);font-weight:800;letter-spacing:.06em}
+h2{font-size:clamp(32px,5vw,52px);font-weight:900;margin:10px 0 34px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:1px solid var(--line);background:var(--glass);border-radius:26px;padding:28px;backdrop-filter:blur(14px);transition:.3s;transform-style:preserve-3d}
+.card:hover{border-color:rgba(200,241,105,.5);transform:translateY(-5px)}
+.big{grid-column:span 2}.num{font-size:52px;font-weight:900;background:linear-gradient(90deg,#fff,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{color:var(--mut);line-height:1.9}.card h3{font-size:21px;margin-bottom:10px}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:12px 0 22px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ind),var(--vio),var(--lime));transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.skill{display:flex;justify-content:space-between;font-size:15px}
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proj .card{min-height:220px;display:flex;flex-direction:column}
+.tag{color:var(--lime);font-size:13px;font-weight:700}.proj a{margin-top:auto;color:#fff;font-weight:800;text-decoration:none}
+.timeline{border-inline-start:2px solid var(--line);padding-inline-start:28px;display:grid;gap:34px}
+.timeline div{position:relative}.timeline div:before{content:"";position:absolute;inset-inline-start:-37px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px var(--lime)}
+.timeline span{color:var(--mut);font-size:14px}.timeline p{color:var(--mut);line-height:1.9;margin-top:6px}
+.term{background:#070a18;border:1px solid var(--line);border-radius:24px;padding:26px;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:15px;line-height:2;overflow:auto}
+.term .g{color:#4ade80}.term .p{color:#c084fc}.term .y{color:var(--lime)}
+.contact{text-align:center;padding-bottom:110px}
+.contact h2{font-size:clamp(38px,7vw,72px)}
+footer{border-top:1px solid var(--line);padding:30px 22px;text-align:center;color:var(--mut)}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){nav a:not(.cta){display:none}.bento,.proj{grid-template-columns:1fr 1fr}.big{grid-column:span 2}}
+@media(max-width:540px){.bento,.proj{grid-template-columns:1fr}.big{grid-column:span 1}section{padding-top:70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
