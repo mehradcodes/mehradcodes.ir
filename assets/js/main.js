@@ -209,3 +209,43 @@ if(fine&&!reduced)document.querySelectorAll(".service,.edu-card").forEach(functi
     card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
   });
 });
+
+// Motion: spring magnetic buttons, stagger, 3D tilt + glare (2026-12-30)
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine=window.matchMedia("(pointer: fine)").matches;
+  if(reduced)return;
+  // Stagger: hero + grids
+  document.querySelectorAll(".hero .line,.hero-role,.hero-sub,.cta-row,.hero-meta").forEach(function(el,i){
+    el.style.animationDelay=(i*0.09)+"s";
+  });
+  document.querySelectorAll(".project,.stat").forEach(function(el,i){
+    el.classList.add("reveal");el.style.transitionDelay=((i%6)*0.08)+"s";
+    if(typeof io!=="undefined")io.observe(el);
+  });
+  if(!fine)return;
+  // Spring magnetic buttons
+  document.querySelectorAll(".btn").forEach(function(btn){
+    btn.addEventListener("pointermove",function(e){
+      var r=btn.getBoundingClientRect();
+      var x=(e.clientX-r.left-r.width/2)*0.22, y=(e.clientY-r.top-r.height/2)*0.32;
+      btn.style.transform="translate("+x+"px,"+(y-3)+"px) scale(1.04)";
+    });
+    btn.addEventListener("pointerleave",function(){btn.style.transform="";});
+  });
+  // 3D tilt + glare cards
+  document.querySelectorAll(".project,.service,.edu-card").forEach(function(card){
+    if(getComputedStyle(card).position==="static")card.style.position="relative";
+    var glare=document.createElement("span");glare.className="tilt-glare";card.appendChild(glare);
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      card.classList.add("tilting");
+      card.style.transform="perspective(950px) rotateY("+((px-.5)*13)+"deg) rotateX("+((.5-py)*13)+"deg) translateY(-5px)";
+      card.style.setProperty("--gx",(px*100)+"%");card.style.setProperty("--gy",(py*100)+"%");
+    });
+    card.addEventListener("pointerleave",function(){
+      card.classList.remove("tilting");card.style.transform="";
+    });
+  });
+})();

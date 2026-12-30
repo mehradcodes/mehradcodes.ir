@@ -432,3 +432,17 @@ body[data-accent="orange"] .btn-primary{background:linear-gradient(135deg,rgba(2
 .btn-nav{border-radius:14px;padding:8px 22px}
 @media(max-width:560px){.cta-row .btn{padding:14px 10px;font-size:.95rem;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}.btn:hover{transform:none}}
+
+/* Motion design: Spring / Stagger / 3D Tilt / Morph (2026-12-30) */
+.btn{transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background .3s ease}
+.btn:active{transform:scale(.94)!important;transition-duration:.08s}
+.project,.service,.edu-card,.skill-group{transform-style:preserve-3d;will-change:transform}
+.project{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease}
+.project.tilting,.service.tilting,.edu-card.tilting{transition:transform .08s linear,box-shadow .3s ease}
+.tilt-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 55%);opacity:0;transition:opacity .3s}
+.tilting .tilt-glare{opacity:1}
+.acc-chev{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.course.open .acc-chev{transform:rotate(180deg)}
+body{transition:background-color .6s ease,color .6s ease}
+.stat-num{transition:color .4s ease}
+@media(prefers-reduced-motion:reduce){.btn,.project,.acc-body,.acc-chev{transition:none}}
