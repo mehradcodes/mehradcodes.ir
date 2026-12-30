@@ -55,3 +55,12 @@ footer{border-top:1px solid var(--line);padding:30px 22px;text-align:center;colo
 @media(max-width:860px){nav a:not(.cta){display:none}.bento,.proj{grid-template-columns:1fr 1fr}.big{grid-column:span 2}}
 @media(max-width:540px){.bento,.proj{grid-template-columns:1fr}.big{grid-column:span 1}section{padding-top:70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.btn:active,.cta:active{transform:scale(.96)}
+.btn{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{box-shadow:0 24px 60px rgba(99,102,241,.28)}
+a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--lime);color:#141a05;font-weight:800;padding:14px 26px;border-radius:16px;z-index:99;transition:.4s cubic-bezier(.2,.8,.2,1);opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
