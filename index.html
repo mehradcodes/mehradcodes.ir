@@ -14,7 +14,7 @@
   <link rel="preload" href="assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" href="assets/fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" as="image" href="assets/snake-hero.webp"/>
-  <link rel="stylesheet" href="style.css?v=7"/>
+  <link rel="stylesheet" href="style.css?v=8"/>
 </head>
 <body data-accent="indigo">
   <div class="preloader" id="preloader" aria-hidden="true"><div class="pre-inner"><span class="pre-name" dir="ltr">mehrad<span>codes</span></span><span class="pre-bar"><i></i></span><span class="pre-sub">در حال بارگذاری…</span></div></div>
@@ -224,7 +224,8 @@
         </div>
         <div class="terminal" dir="ltr">
           <div class="term-head"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="term-title">mehrad@codes: ~/idea</span></div>
-          <pre class="term-body" id="term-body" aria-live="polite"></pre>
+          <pre class="term-body" id="term-body"></pre>
+          <p class="sr-only" id="term-status" role="status"></p>
         </div>
       </div>
     </section>
@@ -294,9 +295,9 @@
           <p>کاری که می‌تونی بهم بسپری — از ایده تا تحویل و پشتیبانی.</p>
         </div>
         <div class="service-grid">
-          <article class="service"><span class="sv-icon" aria-hidden="true">🌐</span><h3>طراحی سایت</h3><p>سایت شخصی، شرکتی و نمونه‌کار؛ سریع، فارسی و راست‌چین، آماده دیده شدن در گوگل.</p><a class="card-link" href="#contact">سفارش ←</a></article>
-          <article class="service"><span class="sv-icon" aria-hidden="true">🛒</span><h3>فروشگاه آنلاین</h3><p>فروشگاه اینترنتی با دسته‌بندی محصول و درگاه پرداخت؛ مثل کاما شاپ.</p><a class="card-link" href="#contact">سفارش ←</a></article>
-          <article class="service"><span class="sv-icon" aria-hidden="true">🤖</span><h3>ربات و مینی‌اپ تلگرام</h3><p>ربات فروش، پشتیبانی و مینی‌اپ فروشگاه داخل تلگرام؛ مثل ربات «مهرادیار».</p><a class="card-link" href="#contact">سفارش ←</a></article>
+          <article class="service"><span class="sv-icon" aria-hidden="true">🌐</span><h3>طراحی سایت</h3><p>سایت شخصی، شرکتی و نمونه‌کار؛ سریع، فارسی و راست‌چین، آماده دیده شدن در گوگل.</p><a class="card-link" href="#contact" aria-label="سفارش طراحی سایت">سفارش ←</a></article>
+          <article class="service"><span class="sv-icon" aria-hidden="true">🛒</span><h3>فروشگاه آنلاین</h3><p>فروشگاه اینترنتی با دسته‌بندی محصول و درگاه پرداخت؛ مثل کاما شاپ.</p><a class="card-link" href="#contact" aria-label="سفارش فروشگاه آنلاین">سفارش ←</a></article>
+          <article class="service"><span class="sv-icon" aria-hidden="true">🤖</span><h3>ربات و مینی‌اپ تلگرام</h3><p>ربات فروش، پشتیبانی و مینی‌اپ فروشگاه داخل تلگرام؛ مثل ربات «مهرادیار».</p><a class="card-link" href="#contact" aria-label="سفارش ربات و مینی‌اپ تلگرام">سفارش ←</a></article>
           <article class="service"><span class="sv-icon" aria-hidden="true">🐍</span><h3>آموزش پایتون و طراحی سایت</h3><p>دوره‌های ویدیویی از صفر تا پیشرفته، با تمرین و پروژه در هر جلسه.</p><a class="card-link" href="#courses">دیدن دوره‌ها ←</a></article>
         </div>
         <ol class="steps process-mini">
@@ -532,7 +533,7 @@
 
   <button class="to-top" type="button" aria-label="بازگشت به بالا">↑</button>
   <script src="assets/js/vendor/three.min.js?v=1" defer></script>
-  <script src="assets/js/hero3d.js?v=1" defer></script>
-  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/hero3d.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>

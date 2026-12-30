@@ -3,11 +3,11 @@
   var canvas = document.getElementById("hero3d");
   if (!canvas || typeof THREE === "undefined") return;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mobile = window.innerWidth < 760;
   var renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !mobile });
   } catch (e) { return; }
-  var mobile = window.innerWidth < 760;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -97,6 +97,7 @@
     // RTL: copy sits right, jewel sits left on desktop; centered behind on mobile
     if (w > 900) { group.position.set(-4.3, -0.2, -0.5); group.scale.setScalar(0.88); }
     else { group.position.set(-0.6, 2.4, -4.2); group.scale.setScalar(0.72); }
+    if (reduced) renderer.render(scene, camera);
   }
   layout();
   window.addEventListener("resize", layout);
@@ -107,9 +108,10 @@
     ty = (e.clientY / window.innerHeight - 0.5) * 2;
   }, { passive: true });
 
-  var visible = true;
-  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.02 })
+  var visible = true, raf = 0;
+  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); }, { threshold: 0.02 })
     .observe(canvas.parentElement);
+  document.addEventListener("visibilitychange", start);
 
   var accentColors={indigo:[0x6366f1,0xa855f7,0x4f46e5],green:[0x10b981,0x34d399,0x059669],orange:[0xf97316,0xf59e0b,0xea580c]};
   addEventListener("accent",function(e){var c=accentColors[e.detail];if(!c)return;
@@ -118,8 +120,9 @@
   addEventListener("scroll",function(){scrollP=Math.min(window.scrollY/900,1)},{passive:true});
   var clock = new THREE.Clock();
   function frame() {
-    requestAnimationFrame(frame);
+    raf = 0;
     if (!visible || document.hidden) return;
+    raf = requestAnimationFrame(frame);
     var t = clock.getElapsedTime();
     mx += (tx - mx) * 0.045; my += (ty - my) * 0.045;
     knot.rotation.x = t * 0.22 + my * 0.5;
@@ -142,6 +145,7 @@
     rimI.position.y = 4 + Math.cos(t * 0.5) * 2;
     renderer.render(scene, camera);
   }
+  function start() { if (reduced || raf) return; raf = requestAnimationFrame(frame); }
   if (reduced) { renderer.render(scene, camera); }
-  else frame();
+  else start();
 })();

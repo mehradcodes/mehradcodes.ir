@@ -4,28 +4,33 @@ var fine = window.matchMedia("(pointer: fine)").matches;
 
 // Animated accordion
 document.querySelectorAll(".acc-head").forEach(function (head) {
+  var body = document.getElementById(head.getAttribute("aria-controls"));
+  if (!body) return;
+  var timer;
   head.addEventListener("click", function () {
-    var body = document.getElementById(head.getAttribute("aria-controls"));
     var open = head.getAttribute("aria-expanded") === "true";
     head.setAttribute("aria-expanded", String(!open));
-    if (!body) return;
-    if (reduced) { body.hidden = open; return; }
+    clearTimeout(timer);
+    if (reduced) { body.hidden = open; body.style.cssText = ""; return; }
     if (open) {
+      body.hidden = false;
       body.style.height = body.scrollHeight + "px";
+      body.style.opacity = "1";
+      body.style.overflow = "hidden";
       requestAnimationFrame(function () {
         body.style.transition = "height .45s cubic-bezier(.16,1,.3,1),opacity .3s";
         body.style.height = "0"; body.style.opacity = "0";
       });
-      setTimeout(function () { body.hidden = true; body.style.cssText = ""; }, 460);
+      timer = setTimeout(function () { body.hidden = true; body.style.cssText = ""; }, 460);
     } else {
       body.hidden = false;
-      var h = body.scrollHeight;
       body.style.height = "0"; body.style.opacity = "0"; body.style.overflow = "hidden";
+      var h = body.scrollHeight;
       requestAnimationFrame(function () {
         body.style.transition = "height .5s cubic-bezier(.16,1,.3,1),opacity .35s";
         body.style.height = h + "px"; body.style.opacity = "1";
       });
-      setTimeout(function () { body.style.cssText = ""; }, 520);
+      timer = setTimeout(function () { body.style.cssText = ""; }, 520);
     }
   });
 });
@@ -33,6 +38,8 @@ document.querySelectorAll(".acc-head").forEach(function (head) {
 // Counters
 var faNum = new Intl.NumberFormat("fa-IR");
 function animateNum(el) {
+  if (el.dataset.counted) return;
+  el.dataset.counted = "1";
   var target = Number(el.getAttribute("data-target"));
   if (!target || reduced) { el.textContent = faNum.format(target || 0); return; }
   var start = null, dur = 1800;
@@ -80,26 +87,6 @@ if (fine && !reduced) {
   addEventListener("pointermove", function (e) {
     glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px";
   }, { passive: true });
-
-  document.querySelectorAll(".btn-primary").forEach(function (btn) {
-    btn.addEventListener("pointermove", function (e) {
-      var r = btn.getBoundingClientRect();
-      btn.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * 0.22 + "px," +
-        (e.clientY - r.top - r.height / 2) * 0.32 + "px)";
-    });
-    btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
-  });
-
-  document.querySelectorAll(".project").forEach(function (card) {
-    card.addEventListener("pointermove", function (e) {
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--mx", px * 100 + "%");
-      card.style.setProperty("--my", py * 100 + "%");
-      card.style.transform = "perspective(900px) rotateX(" + (0.5 - py) * 6 + "deg) rotateY(" + (px - 0.5) * 6 + "deg) translateY(-4px)";
-    });
-    card.addEventListener("pointerleave", function () { card.style.transform = ""; });
-  });
 
   var snake = document.querySelector(".hero-snake");
   if (snake) addEventListener("pointermove", function (e) {
@@ -162,13 +149,15 @@ if(fine&&!reduced){
     ['',''],
     ['<span class="tg">✓</span> idea shipped: mehradcodes.ir','']
   ];
+  var status=document.getElementById("term-status");
   function render(n){body.innerHTML=lines.slice(0,n).map(function(l){return l[0]}).join("\n")+(n<lines.length?"\n":"")+'<span class="term-caret"></span>'}
   render(0);
   var playing=false;
   function play(){
     if(playing)return;playing=true;var i=0;render(0);
-    if(reduced){render(lines.length);playing=false;return}
-    var iv=setInterval(function(){i++;render(i);if(i>=lines.length){clearInterval(iv);playing=false}},420);
+    if(status)status.textContent="";
+    if(reduced){render(lines.length);playing=false;if(status)status.textContent="اجرای کد تمام شد: idea shipped: mehradcodes.ir";return}
+    var iv=setInterval(function(){i++;render(i);if(i>=lines.length){clearInterval(iv);playing=false;if(status)status.textContent="اجرای کد تمام شد: idea shipped: mehradcodes.ir"}},420);
   }
   run.addEventListener("click",play);
   new IntersectionObserver(function(en,obs){if(en[0].isIntersecting){play();obs.disconnect()}},{threshold:.4}).observe(body);
@@ -190,7 +179,7 @@ if(sideLinks.length){
   var secIO=new IntersectionObserver(function(en){
     en.forEach(function(e){
       if(!e.isIntersecting)return;
-      sideLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("data-sec")===e.target.id)});
+      sideLinks.forEach(function(a){var on=a.getAttribute("data-sec")===e.target.id;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
     });
   },{rootMargin:"-38% 0px -52% 0px"});
   ["top","summary","skills","experience","portfolio","services","courses","contact"].forEach(function(id){
@@ -219,7 +208,7 @@ if(fine&&!reduced)document.querySelectorAll(".service,.edu-card").forEach(functi
   document.querySelectorAll(".hero .line,.hero-role,.hero-sub,.cta-row,.hero-meta").forEach(function(el,i){
     el.style.animationDelay=(i*0.09)+"s";
   });
-  document.querySelectorAll(".project,.stat").forEach(function(el,i){
+  document.querySelectorAll(".stat").forEach(function(el,i){
     el.classList.add("reveal");el.style.transitionDelay=((i%6)*0.08)+"s";
     if(typeof io!=="undefined")io.observe(el);
   });
@@ -243,6 +232,7 @@ if(fine&&!reduced)document.querySelectorAll(".service,.edu-card").forEach(functi
       card.classList.add("tilting");
       card.style.transform="perspective(950px) rotateY("+((px-.5)*13)+"deg) rotateX("+((.5-py)*13)+"deg) translateY(-5px)";
       card.style.setProperty("--gx",(px*100)+"%");card.style.setProperty("--gy",(py*100)+"%");
+      card.style.setProperty("--mx",(px*100)+"%");card.style.setProperty("--my",(py*100)+"%");
     });
     card.addEventListener("pointerleave",function(){
       card.classList.remove("tilting");card.style.transform="";
