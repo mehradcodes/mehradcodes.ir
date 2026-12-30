@@ -2,39 +2,6 @@
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var fine = window.matchMedia("(pointer: fine)").matches;
 
-// Animated accordion
-document.querySelectorAll(".acc-head").forEach(function (head) {
-  var body = document.getElementById(head.getAttribute("aria-controls"));
-  if (!body) return;
-  var timer;
-  head.addEventListener("click", function () {
-    var open = head.getAttribute("aria-expanded") === "true";
-    head.setAttribute("aria-expanded", String(!open));
-    clearTimeout(timer);
-    if (reduced) { body.hidden = open; body.style.cssText = ""; return; }
-    if (open) {
-      body.hidden = false;
-      body.style.height = body.scrollHeight + "px";
-      body.style.opacity = "1";
-      body.style.overflow = "hidden";
-      requestAnimationFrame(function () {
-        body.style.transition = "height .45s cubic-bezier(.16,1,.3,1),opacity .3s";
-        body.style.height = "0"; body.style.opacity = "0";
-      });
-      timer = setTimeout(function () { body.hidden = true; body.style.cssText = ""; }, 460);
-    } else {
-      body.hidden = false;
-      body.style.height = "0"; body.style.opacity = "0"; body.style.overflow = "hidden";
-      var h = body.scrollHeight;
-      requestAnimationFrame(function () {
-        body.style.transition = "height .5s cubic-bezier(.16,1,.3,1),opacity .35s";
-        body.style.height = h + "px"; body.style.opacity = "1";
-      });
-      timer = setTimeout(function () { body.style.cssText = ""; }, 520);
-    }
-  });
-});
-
 // Counters
 var faNum = new Intl.NumberFormat("fa-IR");
 function animateNum(el) {
@@ -61,7 +28,7 @@ var io = new IntersectionObserver(function (entries) {
     io.unobserve(e.target);
   });
 }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
-document.querySelectorAll(".section,.shop,.contact,.stats,.project,.skills li,.steps li,.course").forEach(function (s, i) {
+document.querySelectorAll(".section,.contact,.stats,.project,.skills li,.steps li").forEach(function (s, i) {
   if (!reduced) { s.classList.add("reveal"); s.style.transitionDelay = (i % 4) * 0.07 + "s"; }
   io.observe(s);
 });
@@ -182,7 +149,7 @@ if(sideLinks.length){
       sideLinks.forEach(function(a){var on=a.getAttribute("data-sec")===e.target.id;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
     });
   },{rootMargin:"-38% 0px -52% 0px"});
-  ["top","summary","skills","experience","portfolio","services","courses","contact"].forEach(function(id){
+  ["top","summary","skills","experience","portfolio","services","contact"].forEach(function(id){
     var s=document.getElementById(id);if(s)secIO.observe(s);
   });
 }
